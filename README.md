@@ -28,21 +28,17 @@ Each release includes:
 
 ### macOS — "Not Opened" warning
 
-Because study-seat is not distributed through the App Store, macOS will block it on first launch. To open it anyway:
+If a release is not notarized, macOS blocks it the first time you open each new version. Since macOS 15, right-click → Open no longer works for this. Do this instead:
 
-**Option A — Right-click method (easiest)**
-Right-click (or Control-click) the app → **Open** → click **Open** in the dialog that appears.
+1. Double-click the app. When macOS says it can't be opened, click **Done** (not "Move to Trash").
+2. Go to **System Settings → Privacy & Security**, scroll to the bottom and click **Open Anyway** next to study-seat. Confirm with your password or Touch ID and click **Open Anyway** again.
 
-**Option B — System Settings**
-Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to the study-seat entry.
-
-**Option C — Terminal**
+Or in Terminal:
 ```bash
-xattr -cr /path/to/study-seat.app
+xattr -dr com.apple.quarantine /Applications/study-seat.app
 ```
-Then double-click as normal.
 
-You only need to do this once.
+You need to do this once per new version. Your token and settings are kept when you replace the app with a newer version.
 
 ### Windows — installing and first launch
 
